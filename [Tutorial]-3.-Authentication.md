@@ -47,6 +47,7 @@ Like you can see, it returns a promise directly from the plain session call, so 
 
 ### Logging in users (standard auth)
 ___
+
 What I call standard authentication is when you give a username and a password and you login using those credentials.
 
 In internal, AutobahnRaeact uses the WAMP-CRA authentication method.
@@ -112,8 +113,9 @@ Handy, right?
 
 Okay, let's go for the second type of authentication in AutobahnReact.
 
-## Token authentication (a kind of cookie)
+### Token authentication (a kind of cookie)
 ___
+
 Now that you have a web application which can login, and sign up users.
 
 You want that those users can reconnect themselves to your application without landing every time on the login page, typing their password and clicking on the connect button.
@@ -160,6 +162,5 @@ As you can see, the become function takes a token and tries to open a session us
 It gives also a currentUser object when it is opened.
 
 ## OTP ?
-__
 Soon, you may be able to activate 2FA mechanism using OTP authentication scheme.
 But as for now, it is only planned.
