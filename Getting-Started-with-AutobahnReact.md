@@ -6,7 +6,7 @@ You can use AutobahnReact in the browser (using Browserify, Webpack or any equiv
 
 To install AutobahnReact:
 
-     npm install autobahn-react --save
+     npm install autobahnreact --save
 
 Now, you're ready to use AutobahnReact!
 
