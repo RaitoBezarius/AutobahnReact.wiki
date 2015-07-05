@@ -1,6 +1,6 @@
 ## Tutorial
 
-1. Initialization
+1. [Initialization](https://github.com/RaitoBezarius/AutobahnReact/wiki/%5BTutorial%5D-1.-Initialization)
 2. Connection lifecycle
 3. Authentication
 4. Authorization
