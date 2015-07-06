@@ -57,14 +57,16 @@ It offers a lot of security mechanisms built-in and simplicity.
 Even if WAMP-CRA can give you a pretty good security, you *MUST NEVER* think that it is sufficient to spare an HTTPS certificate.
 
 Seriously, don't trade HTTPS rock solid security assurance against magic authentication scheme.
-
+___
 Then, to log in, you just need to provide the username and password (in cleartext, hashing isn't supported yet).
 ```js
 onLogInClicked() {
   let username = React.findDOMNode(this.refs.username).value;
   let password = React.findDOMNode(this.refs.password).value;
 	AutobahnReact.Auth.logIn({username, password})
-  .then((session, currentUser) => {
+  .then((args) => {
+    var sessionArgs = args[0]; // Contains a array[2] of [SessionObject, DetailsObject]
+    var currentUser = args[1];
     console.log("Logged in :) ! Welcome, you're logged as " + currentUser.role);
   })
   .catch(_ => {
@@ -88,7 +90,7 @@ If you need to access to information while you're anonymously connected, just ac
 
 Else, if you need to consider a constant anonymous connection in your application, you should try to build an authenticator which accepts everyone and give them *VALID* authid, based on a single magic ticket hardcoded in your code. Well, whatever.
 Anyway, it is just a _suggestion_. Don't take it for best practice.
-
+___
 The current user contains the following JSON schema:
 ```json
 {
@@ -138,6 +140,7 @@ You need to implement the route: `com.auth.create_token` which can take as many 
 
 Furthermore, you'll have access to the details object which contains a caller (disclose_me option).
 It is the caller ID (a.k.a session ID), you can use it to identify the user and craft the good token.
+___
 
 After that, imagine someday, your user wants to reconnect itself, you could do something like:
 ```js
